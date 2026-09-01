@@ -1,0 +1,5 @@
+sudo systemctl daemon-reload
+sudo systemctl enable fanpov.service
+sudo systemctl start fanpov.service 
+sudo systemctl status fanpov.service
+
