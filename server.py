@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template_string, redirect, session
+from flask import Flask, request, render_template_string, render_template, redirect, session
 import os
 from datetime import datetime
 from werkzeug.security import generate_password_hash
@@ -69,7 +69,7 @@ def index():
 		<button type="submit">Login</button>
 		</form>
 		"""
-	return render_template_string(PAGE)
+	return render_template("index.html")
 
 @app.post("/upload")
 def upload():
@@ -138,6 +138,8 @@ def upload():
 	
 	# return decrypted
 
+# if __name__ == "__main__":
+	# app.run(host="0.0.0.0", port=5000)
+	
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port=5000)
-
+	app.run(host="127.0.0.1", port=5000, debug =False)
