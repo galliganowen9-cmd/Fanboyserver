@@ -1,0 +1,2152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>FanPOV Control</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- FanPOV Mobile Application -->
+    <link
+        rel="manifest"
+        href="/static/manifest.webmanifest"
+    >
+
+    <meta
+        name="theme-color"
+        content="#168cff"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="FanPOV"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="/static/icon-192.png"
+    >
+
+    <style>
+
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        button {
+            padding: 10px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            background: white;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .primary-button {
+            background: #168cff;
+            color: white;
+            border: none;
+        }
+
+        .danger-button {
+            color: #c62828;
+        }
+
+
+     
+        /* MAIN IMAGE LIST SCREEN */
+      
+
+        #mainScreen {
+            display: block;
+        }
+
+        .upload-box {
+            border: 2px dashed #888;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+        }
+
+        #imageList {
+            margin-top: 20px;
+        }
+
+        .image-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px;
+
+            margin-bottom: 12px;
+
+            background: #f7f7f7;
+
+            border-radius: 10px;
+
+            text-align: left;
+        }
+
+        .image-number {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 25px;
+        }
+
+        .thumbnail {
+            width: 75px;
+            height: 75px;
+
+            object-fit: cover;
+
+            border-radius: 8px;
+
+            background: #ddd;
+        }
+
+        .image-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .image-name {
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .edited-status {
+            color: #148a28;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .image-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        #uploadAllButton {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 17px;
+            padding: 14px;
+        }
+
+        #uploadStatus {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+
+       
+        /* EDITOR SCREEN    */
+        
+
+        #editorScreen {
+            display: none;
+        }
+
+        #editorTitle {
+            margin-bottom: 15px;
+        }
+
+        #canvasWrapper {
+            position: relative;
+
+            display: inline-block;
+
+            max-width: 100%;
+
+            margin-top: 10px;
+        }
+
+        #editorCanvas {
+            display: block;
+
+            max-width: 100%;
+
+            height: auto;
+
+            margin: auto;
+
+            border-radius: 10px;
+        }
+
+
+        
+        /* CROP             */
+        
+
+        #cropOverlay {
+            display: none;
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        #cropBox {
+            position: absolute;
+
+            border: 3px solid white;
+
+            box-sizing: border-box;
+
+            box-shadow:
+                0 0 0 9999px rgba(0,0,0,0.48);
+
+            cursor: move;
+
+            touch-action: none;
+        }
+
+        #resizeHandle {
+            position: absolute;
+
+            width: 28px;
+            height: 28px;
+
+            right: -14px;
+            bottom: -14px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            border: 2px solid #333;
+
+            touch-action: none;
+        }
+
+
+        
+        /* EDITING CONTROLS */
+       
+        .editor-controls {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            margin-top: 18px;
+        }
+
+        #cropControls {
+            display: none;
+
+            margin-top: 12px;
+        }
+
+        .adjustments {
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #f7f7f7;
+
+            border-radius: 10px;
+
+            text-align: left;
+        }
+
+        .adjustment-row {
+            margin-bottom: 18px;
+        }
+
+        .adjustment-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .adjustment-row label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .slider-value {
+            font-size: 13px;
+
+            color: #555;
+
+            margin-top: 4px;
+        }
+
+        #editStatus {
+            min-height: 22px;
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+            color: #148a28;
+        }
+
+        .editor-bottom-buttons {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .editor-bottom-buttons button {
+            flex: 1;
+
+            padding: 13px;
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+                margin: 10px;
+                padding: 18px;
+            }
+
+            .image-item {
+                align-items: flex-start;
+            }
+
+            .thumbnail {
+                width: 65px;
+                height: 65px;
+            }
+
+            button {
+                padding: 9px 11px;
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>FanPOV Control</h1>
+
+    <p class="subtitle">
+        Wireless Image Upload System
+    </p>
+
+
+   <!-- MAIN IMAGE ORDER SCREEN   -->
+  
+    <div id="mainScreen">
+
+        <div class="upload-box">
+
+            <p>
+                Select one or more images
+            </p>
+
+            <input
+                id="fileInput"
+                type="file"
+                accept="image/*"
+                multiple
+                onchange="addImages(event)"
+            >
+
+        </div>
+
+
+        <div id="imageList"></div>
+
+
+        <button
+            id="uploadAllButton"
+            class="primary-button"
+            type="button"
+            onclick="uploadAllImages()"
+        >
+            Upload Images
+        </button>
+
+
+        <div id="uploadStatus"></div>
+
+    </div>
+
+
+
+    <!-- IMAGE EDITOR SCREEN       -->
+
+    <div id="editorScreen">
+
+        <h2 id="editorTitle">
+            Edit Image
+        </h2>
+
+
+        <div id="canvasWrapper">
+
+            <canvas id="editorCanvas"></canvas>
+
+
+            <div id="cropOverlay">
+
+                <div id="cropBox">
+
+                    <div id="resizeHandle"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="editor-controls">
+
+            <button
+                type="button"
+                onclick="rotateLeft()"
+            >
+                Rotate Left
+            </button>
+
+            <button
+                type="button"
+                onclick="rotateRight()"
+            >
+                Rotate Right
+            </button>
+
+            <button
+                type="button"
+                onclick="startCrop()"
+            >
+                Crop
+            </button>
+
+            <button
+                type="button"
+                onclick="resetCurrentImage()"
+            >
+                Reset
+            </button>
+
+        </div>
+
+
+        <div id="cropControls">
+
+            <button
+                type="button"
+                class="primary-button"
+                onclick="applyCrop()"
+            >
+                Apply Crop
+            </button>
+
+            <button
+                type="button"
+                onclick="cancelCrop()"
+            >
+                Cancel Crop
+            </button>
+
+        </div>
+
+
+        <div class="adjustments">
+
+            <div class="adjustment-row">
+
+                <label>
+                    Brightness
+                </label>
+
+                <input
+                    id="brightnessSlider"
+                    type="range"
+                    min="0"
+                    max="200"
+                    value="100"
+                    oninput="changeBrightness(this.value)"
+                >
+
+                <div class="slider-value">
+                    <span id="brightnessValue">
+                        100
+                    </span>%
+                </div>
+
+            </div>
+
+
+            <div class="adjustment-row">
+
+                <label>
+                    Contrast
+                </label>
+
+                <input
+                    id="contrastSlider"
+                    type="range"
+                    min="0"
+                    max="200"
+                    value="100"
+                    oninput="changeContrast(this.value)"
+                >
+
+                <div class="slider-value">
+                    <span id="contrastValue">
+                        100
+                    </span>%
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div id="editStatus"></div>
+
+
+        <div class="editor-bottom-buttons">
+
+            <button
+                type="button"
+                onclick="cancelEditing()"
+            >
+                Back
+            </button>
+
+
+            <button
+                type="button"
+                class="primary-button"
+                onclick="saveEdits()"
+            >
+                Save Edits
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* GLOBAL IMAGE DATA                      */
+
+let images = [];
+
+let nextImageID = 1;
+
+let activeIndex = -1;
+
+let loadedImage = null;
+
+let rotation = 0;
+
+let brightness = 100;
+
+let contrast = 100;
+
+
+/* Crop variables */
+
+let cropActive = false;
+
+let draggingCrop = false;
+
+let resizingCrop = false;
+
+let startPointerX = 0;
+
+let startPointerY = 0;
+
+let startCropX = 0;
+
+let startCropY = 0;
+
+let startCropWidth = 0;
+
+let startCropHeight = 0;
+
+
+
+/* ADD MULTIPLE IMAGES                    */
+
+function addImages(event) {
+
+    const selectedFiles =
+        Array.from(event.target.files);
+
+
+    if (selectedFiles.length === 0) {
+        return;
+    }
+
+
+    selectedFiles.forEach(function(file) {
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload = function(e) {
+
+            images.push({
+
+                id: nextImageID++,
+
+                name: file.name,
+
+                originalData:
+                    e.target.result,
+
+                editedData:
+                    e.target.result,
+
+                edited: false
+            });
+
+
+            renderImageList();
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+    event.target.value = "";
+
+}
+
+
+/* DISPLAY IMAGE ORDER                    */
+
+function renderImageList() {
+
+    const list =
+        document.getElementById(
+            "imageList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    if (images.length === 0) {
+
+        list.innerHTML =
+            "<p>No images selected yet.</p>";
+
+        return;
+    }
+
+
+    images.forEach(
+        function(image, index) {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "image-item";
+
+
+            const statusText =
+                image.edited
+                ? "Edited ✓"
+                : "Not edited";
+
+
+            item.innerHTML = `
+
+                <div class="image-number">
+                    ${index + 1}.
+                </div>
+
+                <img
+                    class="thumbnail"
+                    src="${image.editedData}"
+                >
+
+                <div class="image-info">
+
+                    <div class="image-name">
+                        ${escapeHTML(image.name)}
+                    </div>
+
+                    <div class="edited-status">
+                        ${statusText}
+                    </div>
+
+                    <div class="image-buttons">
+
+                        <button
+                            type="button"
+                            onclick="editImage(${index})"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="moveImage(${index}, -1)"
+                        >
+                            Move Up
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="moveImage(${index}, 1)"
+                        >
+                            Move Down
+                        </button>
+
+                        <button
+                            type="button"
+                            class="danger-button"
+                            onclick="removeImage(${index})"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+
+            list.appendChild(item);
+
+        }
+    );
+
+}
+
+
+/* MOVE IMAGE IN ORDER                    */
+
+function moveImage(index, direction) {
+
+    const newIndex =
+        index + direction;
+
+
+    if (
+        newIndex < 0 ||
+        newIndex >= images.length
+    ) {
+        return;
+    }
+
+
+    const temp =
+        images[index];
+
+
+    images[index] =
+        images[newIndex];
+
+
+    images[newIndex] =
+        temp;
+
+
+    renderImageList();
+
+}
+
+
+/* REMOVE IMAGE                           */
+
+function removeImage(index) {
+
+    images.splice(
+        index,
+        1
+    );
+
+
+    renderImageList();
+
+}
+
+
+/* OPEN EDITOR                            */
+
+function editImage(index) {
+
+    activeIndex =
+        index;
+
+
+    document.getElementById(
+        "mainScreen"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "editorScreen"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "editorTitle"
+    ).textContent =
+        "Edit Image " +
+        (index + 1);
+
+
+    rotation = 0;
+
+    brightness = 100;
+
+    contrast = 100;
+
+
+    updateSliderDisplays();
+
+
+    loadedImage =
+        new Image();
+
+
+    loadedImage.onload =
+        function() {
+
+            cancelCrop();
+
+            drawImage();
+
+            setEditStatus(
+                "Image ready to edit."
+            );
+        };
+
+
+    loadedImage.src =
+        images[index].editedData;
+
+}
+
+
+/* DRAW IMAGE                             */
+
+function drawImage() {
+
+    if (!loadedImage) {
+        return;
+    }
+
+
+    const canvas =
+        document.getElementById(
+            "editorCanvas"
+        );
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    const maxWidth = 500;
+
+    const maxHeight = 500;
+
+
+    let width =
+        loadedImage.naturalWidth;
+
+
+    let height =
+        loadedImage.naturalHeight;
+
+
+    const scale =
+        Math.min(
+
+            maxWidth / width,
+
+            maxHeight / height,
+
+            1
+        );
+
+
+    width =
+        Math.round(
+            width * scale
+        );
+
+
+    height =
+        Math.round(
+            height * scale
+        );
+
+
+    if (
+        Math.abs(rotation) % 180 === 0
+    ) {
+
+        canvas.width =
+            width;
+
+        canvas.height =
+            height;
+
+    }
+
+    else {
+
+        canvas.width =
+            height;
+
+        canvas.height =
+            width;
+
+    }
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.save();
+
+
+    ctx.translate(
+
+        canvas.width / 2,
+
+        canvas.height / 2
+
+    );
+
+
+    ctx.rotate(
+
+        rotation *
+        Math.PI /
+        180
+
+    );
+
+
+    ctx.filter =
+
+        "brightness(" +
+        brightness +
+        "%) " +
+
+        "contrast(" +
+        contrast +
+        "%)";
+
+
+    ctx.drawImage(
+
+        loadedImage,
+
+        -width / 2,
+
+        -height / 2,
+
+        width,
+
+        height
+
+    );
+
+
+    ctx.restore();
+
+
+    ctx.filter = "none";
+
+}
+
+
+
+/* ====================================== */
+/* ROTATE                                 */
+/* ====================================== */
+
+nano /home/lsf/fanpov/templates/index.htmlfunction rotateLeft() {
+
+    if (!loadedImage) {
+        return;
+    }
+
+
+    cancelCrop();
+
+
+    rotation -= 90;
+
+
+    drawImage();
+
+
+    setEditStatus(
+        "Rotation applied to preview ✓"
+    );
+
+}
+
+
+
+function rotateRight() {
+
+    if (!loadedImage) {
+        return;
+    }
+
+
+    cancelCrop();
+
+
+    rotation += 90;
+
+
+    drawImage();
+
+
+    setEditStatus(
+        "Rotation applied to preview ✓"
+    );
+
+}
+
+
+
+/* ====================================== */
+/* BRIGHTNESS                             */
+/* ====================================== */
+
+function changeBrightness(value) {
+
+    brightness =
+        Number(value);
+
+
+    document.getElementById(
+        "brightnessValue"
+    ).textContent =
+        value;
+
+
+    drawImage();
+
+
+    setEditStatus(
+        "Brightness: " +
+        value +
+        "%"
+    );
+
+}
+
+
+
+/* ====================================== */
+/* CONTRAST                               */
+/* ====================================== */
+
+function changeContrast(value) {
+
+    contrast =
+        Number(value);
+
+
+    document.getElementById(
+        "contrastValue"
+    ).textContent =
+        value;
+
+
+    drawImage();
+
+
+    setEditStatus(
+        "Contrast: " +
+        value +
+        "%"
+    );
+
+}
+
+
+
+/* ====================================== */
+/* START MANUAL CROP                      */
+/* ====================================== */
+
+function startCrop() {
+
+    if (!loadedImage) {
+        return;
+    }
+
+
+    const canvas =
+        document.getElementById(
+            "editorCanvas"
+        );
+
+
+    const overlay =
+        document.getElementById(
+            "cropOverlay"
+        );
+
+
+    const box =
+        document.getElementById(
+            "cropBox"
+        );
+
+
+    overlay.style.display =
+        "block";
+
+
+    document.getElementById(
+        "cropControls"
+    ).style.display =
+        "block";
+
+
+    cropActive = true;
+
+
+    const width =
+        canvas.clientWidth;
+
+
+    const height =
+        canvas.clientHeight;
+
+
+    const boxWidth =
+        width * 0.75;
+
+
+    const boxHeight =
+        height * 0.75;
+
+
+    box.style.width =
+        boxWidth + "px";
+
+
+    box.style.height =
+        boxHeight + "px";
+
+
+    box.style.left =
+
+        (
+            width -
+            boxWidth
+        ) / 2 +
+        "px";
+
+
+    box.style.top =
+
+        (
+            height -
+            boxHeight
+        ) / 2 +
+        "px";
+
+
+    setEditStatus(
+        "Move and resize the crop box."
+    );
+
+}
+
+
+
+/* ====================================== */
+/* CANCEL CROP                            */
+/* ====================================== */
+
+function cancelCrop() {
+
+    document.getElementById(
+        "cropOverlay"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "cropControls"
+    ).style.display =
+        "none";
+
+
+    cropActive = false;
+
+}
+
+
+
+/* ====================================== */
+/* APPLY CROP                             */
+/* ====================================== */
+
+function applyCrop() {
+
+    if (!cropActive) {
+        return;
+    }
+
+
+    const canvas =
+        document.getElementById(
+            "editorCanvas"
+        );
+
+
+    const box =
+        document.getElementById(
+            "cropBox"
+        );
+
+
+    const canvasRect =
+        canvas.getBoundingClientRect();
+
+
+    const boxRect =
+        box.getBoundingClientRect();
+
+
+    const scaleX =
+        canvas.width /
+        canvasRect.width;
+
+
+    const scaleY =
+        canvas.height /
+        canvasRect.height;
+
+
+    const sourceX =
+
+        (
+            boxRect.left -
+            canvasRect.left
+        ) *
+        scaleX;
+
+
+    const sourceY =
+
+        (
+            boxRect.top -
+            canvasRect.top
+        ) *
+        scaleY;
+
+
+    const sourceWidth =
+
+        boxRect.width *
+        scaleX;
+
+
+    const sourceHeight =
+
+        boxRect.height *
+        scaleY;
+
+
+    const cropCanvas =
+        document.createElement(
+            "canvas"
+        );
+
+
+    cropCanvas.width =
+        Math.round(
+            sourceWidth
+        );
+
+
+    cropCanvas.height =
+        Math.round(
+            sourceHeight
+        );
+
+
+    const cropContext =
+        cropCanvas.getContext(
+            "2d"
+        );
+
+
+    cropContext.drawImage(
+
+        canvas,
+
+        sourceX,
+
+        sourceY,
+
+        sourceWidth,
+
+        sourceHeight,
+
+        0,
+
+        0,
+
+        cropCanvas.width,
+
+        cropCanvas.height
+
+    );
+
+
+    const newImage =
+        new Image();
+
+
+    newImage.onload =
+        function() {
+
+            loadedImage =
+                newImage;
+
+
+            rotation = 0;
+
+            brightness = 100;
+
+            contrast = 100;
+
+
+            updateSliderDisplays();
+
+
+            cancelCrop();
+
+
+            drawImage();
+
+
+            setEditStatus(
+                "Crop applied ✓"
+            );
+
+        };
+
+
+    newImage.src =
+        cropCanvas.toDataURL(
+            "image/png"
+        );
+
+}
+
+
+
+/* ====================================== */
+/* CROP DRAGGING                          */
+/* ====================================== */
+
+const cropBox =
+    document.getElementById(
+        "cropBox"
+    );
+
+
+const resizeHandle =
+    document.getElementById(
+        "resizeHandle"
+    );
+
+
+cropBox.addEventListener(
+
+    "pointerdown",
+
+    function(event) {
+
+        if (
+            event.target ===
+            resizeHandle
+        ) {
+            return;
+        }
+
+
+        draggingCrop = true;
+
+
+        startPointerX =
+            event.clientX;
+
+
+        startPointerY =
+            event.clientY;
+
+
+        startCropX =
+            cropBox.offsetLeft;
+
+
+        startCropY =
+            cropBox.offsetTop;
+
+
+        cropBox.setPointerCapture(
+            event.pointerId
+        );
+
+    }
+
+);
+
+
+
+resizeHandle.addEventListener(
+
+    "pointerdown",
+
+    function(event) {
+
+        event.stopPropagation();
+
+
+        resizingCrop = true;
+
+
+        startPointerX =
+            event.clientX;
+
+
+        startPointerY =
+            event.clientY;
+
+
+        startCropWidth =
+            cropBox.offsetWidth;
+
+
+        startCropHeight =
+            cropBox.offsetHeight;
+
+
+        resizeHandle.setPointerCapture(
+            event.pointerId
+        );
+
+    }
+
+);
+
+
+
+window.addEventListener(
+
+    "pointermove",
+
+    function(event) {
+
+        const overlay =
+            document.getElementById(
+                "cropOverlay"
+            );
+
+
+        if (draggingCrop) {
+
+            let newX =
+
+                startCropX +
+
+                event.clientX -
+
+                startPointerX;
+
+
+            let newY =
+
+                startCropY +
+
+                event.clientY -
+
+                startPointerY;
+
+
+            newX =
+                Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        newX,
+
+                        overlay.clientWidth -
+                        cropBox.offsetWidth
+
+                    )
+
+                );
+
+
+            newY =
+                Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        newY,
+
+                        overlay.clientHeight -
+                        cropBox.offsetHeight
+
+                    )
+
+                );
+
+
+            cropBox.style.left =
+                newX + "px";
+
+
+            cropBox.style.top =
+                newY + "px";
+
+        }
+
+
+
+        if (resizingCrop) {
+
+            const minimumSize =
+                50;
+
+
+            let newWidth =
+
+                startCropWidth +
+
+                event.clientX -
+
+                startPointerX;
+
+
+            let newHeight =
+
+                startCropHeight +
+
+                event.clientY -
+
+                startPointerY;
+
+
+            const maxWidth =
+
+                overlay.clientWidth -
+
+                cropBox.offsetLeft;
+
+
+            const maxHeight =
+
+                overlay.clientHeight -
+
+                cropBox.offsetTop;
+
+
+            newWidth =
+                Math.max(
+
+                    minimumSize,
+
+                    Math.min(
+
+                        newWidth,
+
+                        maxWidth
+
+                    )
+
+                );
+
+
+            newHeight =
+                Math.max(
+
+                    minimumSize,
+
+                    Math.min(
+
+                        newHeight,
+
+                        maxHeight
+
+                    )
+
+                );
+
+
+            cropBox.style.width =
+                newWidth + "px";
+
+
+            cropBox.style.height =
+                newHeight + "px";
+
+        }
+
+    }
+
+);
+
+
+
+window.addEventListener(
+
+    "pointerup",
+
+    function() {
+
+        draggingCrop = false;
+
+        resizingCrop = false;
+
+    }
+
+);
+
+
+
+/* ====================================== */
+/* RESET CURRENT IMAGE                    */
+/* ====================================== */
+
+function resetCurrentImage() {
+
+    if (activeIndex < 0) {
+        return;
+    }
+
+
+    loadedImage =
+        new Image();
+
+
+    loadedImage.onload =
+        function() {
+
+            rotation = 0;
+
+            brightness = 100;
+
+            contrast = 100;
+
+
+            updateSliderDisplays();
+
+
+            cancelCrop();
+
+
+            drawImage();
+
+
+            setEditStatus(
+                "Image reset to original ✓"
+            );
+
+        };
+
+
+    loadedImage.src =
+        images[
+            activeIndex
+        ].originalData;
+
+}
+
+
+
+/* ====================================== */
+/* SAVE EDITED IMAGE                      */
+/* ====================================== */
+
+function saveEdits() {
+
+    if (
+        activeIndex < 0 ||
+        !loadedImage
+    ) {
+        return;
+    }
+
+
+    if (cropActive) {
+
+        alert(
+            "Apply or cancel the crop first."
+        );
+
+        return;
+    }
+
+
+    const canvas =
+        document.getElementById(
+            "editorCanvas"
+        );
+
+
+    /*
+        The current canvas already contains
+        rotation, brightness, contrast,
+        and any applied crop.
+
+        Saving the canvas means these edits
+        become part of the actual image.
+    */
+
+
+    images[
+        activeIndex
+    ].editedData =
+        canvas.toDataURL(
+            "image/png"
+        );
+
+
+    images[
+        activeIndex
+    ].edited =
+        true;
+
+
+    setEditStatus(
+        "Edits saved ✓"
+    );
+
+
+    setTimeout(
+        function() {
+
+            returnToMainScreen();
+
+        },
+        500
+    );
+
+}
+
+
+
+/* ====================================== */
+/* CANCEL EDITING                         */
+/* ====================================== */
+
+function cancelEditing() {
+
+    cancelCrop();
+
+    returnToMainScreen();
+
+}
+
+
+
+/* ====================================== */
+/* RETURN TO IMAGE LIST                   */
+/* ====================================== */
+
+function returnToMainScreen() {
+
+    document.getElementById(
+        "editorScreen"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "mainScreen"
+    ).style.display =
+        "block";
+
+
+    activeIndex = -1;
+
+
+    loadedImage = null;
+
+
+    renderImageList();
+
+}
+
+
+
+/* ====================================== */
+/* UPLOAD ALL IMAGES IN ORDER             */
+/* ====================================== */
+
+async function uploadAllImages() {
+
+    if (images.length === 0) {
+
+        alert(
+            "Please add at least one image."
+        );
+
+        return;
+    }
+
+
+    const status =
+        document.getElementById(
+            "uploadStatus"
+        );
+
+
+    status.textContent =
+        "Uploading images...";
+
+
+    try {
+
+        for (
+            let i = 0;
+            i < images.length;
+            i++
+        ) {
+
+            status.textContent =
+
+                "Uploading image " +
+
+                (i + 1) +
+
+                " of " +
+
+                images.length +
+
+                "...";
+
+
+            const blob =
+                await dataURLToBlob(
+
+                    images[i].editedData
+
+                );
+
+
+            const formData =
+                new FormData();
+
+
+            const filename =
+
+                "image_" +
+
+                String(
+                    i + 1
+                ).padStart(
+                    3,
+                    "0"
+                ) +
+
+                ".png";
+
+
+            formData.append(
+
+                "file",
+
+                blob,
+
+                filename
+
+            );
+
+
+            const response =
+                await fetch(
+
+                    "/upload",
+
+                    {
+
+                        method:
+                            "POST",
+
+                        body:
+                            formData
+
+                    }
+
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+
+                    "Upload failed for " +
+                    filename
+
+                );
+
+            }
+
+        }
+
+
+        status.textContent =
+
+            "Upload successful ✓ " +
+
+            images.length +
+
+            " image(s) saved in order.";
+
+
+        alert(
+
+            "All images uploaded successfully."
+
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        status.textContent =
+            "Upload failed.";
+
+
+        alert(
+
+            "One or more images could not be uploaded."
+
+        );
+
+    }
+
+}
+
+
+
+/* ====================================== */
+/* CONVERT DATA URL TO BLOB               */
+/* ====================================== */
+
+async function dataURLToBlob(
+    dataURL
+) {
+
+    const response =
+        await fetch(
+            dataURL
+        );
+
+
+    return await response.blob();
+
+}
+
+
+
+/* ====================================== */
+/* EDITOR STATUS                          */
+/* ====================================== */
+
+function setEditStatus(
+    message
+) {
+
+    document.getElementById(
+        "editStatus"
+    ).textContent =
+        message;
+
+}
+
+
+
+/* ====================================== */
+/* RESET SLIDER DISPLAY                   */
+/* ====================================== */
+
+function updateSliderDisplays() {
+
+    document.getElementById(
+        "brightnessSlider"
+    ).value =
+        brightness;
+
+
+    document.getElementById(
+        "contrastSlider"
+    ).value =
+        contrast;
+
+
+    document.getElementById(
+        "brightnessValue"
+    ).textContent =
+        brightness;
+
+
+    document.getElementById(
+        "contrastValue"
+    ).textContent =
+        contrast;
+
+}
+
+
+
+/* ====================================== */
+/* SIMPLE HTML SAFETY                     */
+/* ====================================== */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+
+/* Initial screen */
+
+renderImageList();
+
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/static/sw.js", { scope: "/static/" })
+        .then(() => {
+          console.log("FanPOV service worker registered");
+        })
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+        });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,6 +1,9 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+
     <title>FanPOV Control</title>
 
     <meta
@@ -8,7 +11,39 @@
         content="width=device-width, initial-scale=1.0"
     >
 
+    <!-- FanPOV Mobile Application -->
+    <link
+        rel="manifest"
+        href="/static/manifest.webmanifest"
+    >
+
+    <meta
+        name="theme-color"
+        content="#168cff"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="FanPOV"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="/static/icon-192.png"
+    >
+
     <style>
+
 
         body {
             font-family: Arial, sans-serif;
@@ -1020,7 +1055,7 @@ function drawImage() {
 /* ROTATE                                 */
 /* ====================================== */
 
-function rotateLeft() {
+function  rotateLeft() {
 
     if (!loadedImage) {
         return;
@@ -2099,6 +2134,19 @@ renderImageList();
 
 </script>
 
-
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/static/sw.js", { scope: "/static/" })
+        .then(() => {
+          console.log("FanPOV service worker registered");
+        })
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+        });
+    });
+  }
+</script>
 </body>
 </html>
