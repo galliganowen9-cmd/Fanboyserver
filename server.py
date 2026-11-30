@@ -14,16 +14,6 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 USERNAME = "admin"
 PASSWORD = generate_password_hash("fanboys")
 
-# KEY_FILE = "secret.key"
-
-# if os.path.exists(KEY_FILE):
-	# with open(KEY_FILE, "rb") as f:
-		# enc_key = f.read()
-# else:
-	# enc_key = Fernet.generate_key()
-	# with open(KEY_FILE, "wb") as f:
-		# f.write(enc_key)
-# cipher = Fernet(enc_key)
 
 PAGE = """
 <!doctype html>
@@ -91,12 +81,6 @@ def upload():
 
 	f.save(out_path)
 	
-	# file_bytes = f.read()
-	# encrypted = cipher.encrypt(file_bytes)
-	
-	# with open(out_path + ".enc", "wb") as ef:
-		# ef.write(encrypted)
-
 
 	return f"""
 	<!docutype html>
@@ -121,25 +105,6 @@ def upload():
 	</html>
 	"""
 	
-# @app.route("/decrypt/<filename>")
-# def decrypt_file(filename):
-	# if not session.get("logged_in"):
-		# return redirect("/")
-		
-	# enc_path = os.path.join(UPLOAD_DIR, filename + ".enc")
-	
-	# if not os.path.exists(enc_path):
-		# return "File not found", 404
-	
-	# with open(enc_path, "rb") as ef:
-		# encrypted = ef.read()
-	
-	# decrypted = cipher.decrypt(encrypted)
-	
-	# return decrypted
-
-# if __name__ == "__main__":
-	# app.run(host="0.0.0.0", port=5000)
 	
 if __name__ == "__main__":
 	app.run(host="127.0.0.1", port=5000, debug =False)
